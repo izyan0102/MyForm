@@ -30,5 +30,5 @@ selamat, hantar link tanpa `anak` dan `bapa` dan biar client taip sendiri.
 
 ## Data
 
-Jawapan disimpan dalam pelayar client sahaja (localStorage). Tiada data dihantar ke server.
+Jawapan disimpan sementara dalam tab pelayar sahaja (sessionStorage): kekal jika page di-refresh, tetapi dipadam bila tab ditutup atau selepas ringkasan dijana. Tiada data dihantar ke server.
 Client hantar ringkasan dan gambar bertandatangan sendiri melalui WhatsApp.

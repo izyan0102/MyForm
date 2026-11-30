@@ -174,7 +174,7 @@ footer{color:var(--soft);font-size:12.5px;text-align:center;padding:10px 16px 40
   <div class="toast" id="toast"></div>
  </section>
 </main>
-<footer>Borang bantuan ini tidak menggantikan borang permohonan rasmi. Jawapan disimpan dalam pelayar anda sahaja sehingga anda menghantarnya sendiri. Butiran produk tertakluk kepada dokumen rasmi PruBSN.</footer>
+<footer>Borang bantuan ini tidak menggantikan borang permohonan rasmi. Jawapan tidak dihantar ke mana-mana server dan dipadam sendiri bila tab ditutup atau selepas ringkasan dijana. Butiran produk tertakluk kepada dokumen rasmi PruBSN.</footer>
 
 <script>
 {
@@ -301,8 +301,9 @@ const sync=()=>{
  document.querySelectorAll('#steps li').forEach(li=>{const s=li.dataset.s;const isCur=s===cur||(s==='done'&&cur==='part'&&st.part);li.className=st[s]&&!isCur?'done':isCur?'cur':'';li.querySelector('.dot').textContent=st[s]&&!isCur?'✓':ORDER.indexOf(s)+1||4});
 };
 const KEY='borang-kesihatan-v3';
-const save=()=>{try{const o={};new FormData(form).forEach((v,k)=>{o[k]=o[k]?[].concat(o[k],v):v});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
-const load=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in o){const vs=[].concat(o[k]);form.querySelectorAll(`[name="${k}"]`).forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=vs.includes(el.value);else el.value=vs[0]})}}catch(e){}};
+try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-sig')}catch(e){}
+const save=()=>{try{const o={};new FormData(form).forEach((v,k)=>{o[k]=o[k]?[].concat(o[k],v):v});sessionStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+const load=()=>{try{const o=JSON.parse(sessionStorage.getItem(KEY)||'{}');for(const k in o){const vs=[].concat(o[k]);form.querySelectorAll(`[name="${k}"]`).forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=vs.includes(el.value);else el.value=vs[0]})}}catch(e){}};
 const show=p=>{
  cur=p;ORDER.forEach(x=>document.getElementById('p-'+x).hidden=x!==p);
  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));
@@ -345,6 +346,7 @@ form.addEventListener('submit',e=>{
  if(!strokes.length){const c=document.getElementById('c-sig');c.classList.add('miss');c.scrollIntoView({behavior:'smooth',block:'center'});err.textContent='Sila tandatangan sebelum meneruskan.';return}
  const txt=`Borang Soal Selidik Kesihatan — PruBSN AnugerahPlus\n\n${block('life1')}\n\n────────\n\n${block('life2')}\n\n────────\n\n${block('part')}\n\nPengakuan: Saya mengesahkan semua jawapan adalah benar dan lengkap.\nDitandatangani oleh: ${document.getElementById('sname').value.trim()} (Participant)\nTarikh: ${dstr}`;
  document.getElementById('sum').textContent=txt;
+ try{sessionStorage.removeItem(KEY);sessionStorage.removeItem(KEY+'-sig')}catch(e){}
  document.getElementById('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
  window.__makeImg(txt.split('\n').slice(2).join('\n'));
  const o=document.getElementById('out');o.style.display='block';o.scrollIntoView({behavior:'smooth'});
@@ -369,8 +371,8 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.
 cv.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();drawing.push(pos(e));paint()});
 const end=()=>{drawing=null;saveSig()};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 document.getElementById('clr').addEventListener('click',()=>{strokes=[];paint();saveSig()});
-const saveSig=()=>{try{localStorage.setItem(KEY+'-sig',JSON.stringify(strokes))}catch(e){}};
-try{strokes=JSON.parse(localStorage.getItem(KEY+'-sig')||'[]')}catch(e){strokes=[]}
+const saveSig=()=>{try{sessionStorage.setItem(KEY+'-sig',JSON.stringify(strokes))}catch(e){}};
+try{strokes=JSON.parse(sessionStorage.getItem(KEY+'-sig')||'[]')}catch(e){strokes=[]}
 const ro=new ResizeObserver(fit);ro.observe(cv);
 
 const wrap=(c,t,w)=>{const out=[];for(const para of t.split('\n')){if(!para){out.push('');continue}let line='';const ind=para.match(/^\s*/)[0];for(const word of para.trim().split(' ')){const tst=line?line+' '+word:ind+word;if(c.measureText(tst).width>w&&line){out.push(line);line=ind+'    '+word}else line=tst}out.push(line)}return out};
@@ -409,7 +411,7 @@ const prefill=()=>{
 };
 document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>{
  if(!confirm('Kosongkan semua jawapan dan tandatangan? Jawapan yang dipadam tidak boleh dikembalikan.'))return;
- try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-sig')}catch(e){}
+ try{sessionStorage.removeItem(KEY);sessionStorage.removeItem(KEY+'-sig')}catch(e){}
  form.reset();strokes=[];paint();
  form.querySelectorAll('.miss').forEach(x=>x.classList.remove('miss'));
  document.getElementById('out').style.display='none';document.getElementById('toast').textContent='';
