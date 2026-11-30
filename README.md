@@ -9,14 +9,20 @@ Tiada nama client dalam kod. Client taip nama sendiri, atau consultant isi awal 
 ## Link untuk client
 
 ```
-https://izyan0102.github.io/MyForm/?anak=NAMA+ANAK&bapa=NAMA+IBU+BAPA&wa=60123456789
+https://izyan0102.github.io/MyForm/
+```
+
+Dengan nama terisi awal:
+
+```
+https://izyan0102.github.io/MyForm/?anak=NAMA+ANAK&bapa=NAMA+IBU+BAPA
 ```
 
 | Parameter | Fungsi | Wajib? |
 |---|---|---|
 | `anak` | Nama penuh anak (Life 1) diisi awal | Tidak |
 | `bapa` | Nama penuh ibu/bapa (Life 2 & Participant) diisi awal | Tidak |
-| `wa` | Nombor WhatsApp consultant (format 60xxxxxxxxx). Butang "Hantar via WhatsApp" terus ke nombor ini | Tidak, tapi disyorkan |
+| `wa` | Tukar nombor WhatsApp penerima (format 60xxxxxxxxx). Default: 60182264395 | Tidak |
 
 Nota privasi: nama dalam link boleh dilihat oleh sesiapa yang dapat link tersebut. Hantar link
 terus kepada client sahaja (WhatsApp peribadi), jangan kongsi di media sosial. Kalau nak lebih
