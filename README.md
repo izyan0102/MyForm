@@ -1,1 +1,28 @@
-# MyForm
+# Borang Soal Selidik Kesihatan (Template)
+
+Borang bantuan untuk client isi soalan kesihatan, gaya hidup dan perlindungan sedia ada
+sebelum consultant isi borang permohonan rasmi. Struktur: Life 1 (Anak), Life 2 (Ibu/Bapa),
+Participant (Ibu/Bapa).
+
+Tiada nama client dalam kod. Client taip nama sendiri, atau consultant isi awal melalui link.
+
+## Link untuk client
+
+```
+https://izyan0102.github.io/MyForm/?anak=NAMA+ANAK&bapa=NAMA+IBU+BAPA&wa=60123456789
+```
+
+| Parameter | Fungsi | Wajib? |
+|---|---|---|
+| `anak` | Nama penuh anak (Life 1) diisi awal | Tidak |
+| `bapa` | Nama penuh ibu/bapa (Life 2 & Participant) diisi awal | Tidak |
+| `wa` | Nombor WhatsApp consultant (format 60xxxxxxxxx). Butang "Hantar via WhatsApp" terus ke nombor ini | Tidak, tapi disyorkan |
+
+Nota privasi: nama dalam link boleh dilihat oleh sesiapa yang dapat link tersebut. Hantar link
+terus kepada client sahaja (WhatsApp peribadi), jangan kongsi di media sosial. Kalau nak lebih
+selamat, hantar link tanpa `anak` dan `bapa` dan biar client taip sendiri.
+
+## Data
+
+Jawapan disimpan dalam pelayar client sahaja (localStorage). Tiada data dihantar ke server.
+Client hantar ringkasan dan gambar bertandatangan sendiri melalui WhatsApp.

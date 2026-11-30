@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Borang Soal Selidik Kesihatan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceeee,#151517);--panel:light-dark(#fff,#1f1f23);--ink:light-dark(#2c3440,#ececef);--soft:light-dark(#6b7480,#a3a8b2);--line:light-dark(#c9ccd1,#3a3b42);--red:#ed1b2e;--redt:light-dark(#e01a2c,#ff5a67);--blue:#4a8af4;--ok:#1e9e6a;--tabbg:light-dark(#c4c6c8,#2c2d33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;text-wrap:balance}
+.top{background:var(--red);color:#fff;text-align:center;padding:18px 16px 16px}
+.top h1{font-size:clamp(19px,4.4vw,24px);font-weight:600;line-height:1.2}
+.top p{margin:6px 0 0;font-size:13px;opacity:.92}
+.steps{background:light-dark(#fff,#0e0e10);padding:14px 10px 10px}
+.steps ol{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px}
+.steps li{position:relative;text-align:center;font-size:11px;font-weight:600;color:var(--soft);line-height:1.25}
+.steps li::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:3px;background:var(--line);z-index:0}
+.steps li:first-child::before{display:none}
+.steps li.done::before,.steps li.cur::before{background:var(--blue)}
+.dot{position:relative;z-index:1;display:grid;place-items:center;width:32px;height:32px;margin:0 auto 5px;border-radius:50%;border:3px solid var(--line);background:var(--panel);color:var(--soft);font-weight:700;font-size:14px}
+.steps li.done .dot{background:var(--blue);border-color:var(--blue);color:#fff}
+.steps li.cur .dot{border-color:var(--blue);color:var(--blue)}
+.steps li.done,.steps li.cur{color:var(--blue)}
+.bar{background:light-dark(#e3e5e2,#1a1a1d);border-bottom:1px solid var(--line);padding:12px max(4vw,14px);font-weight:600;font-size:14px}
+.bar .in{max-width:900px;margin:0 auto}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px max(3vw,10px) 0}
+.tabs .in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.tab{display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:10px 10px 0 0;background:var(--tabbg);color:var(--redt);font:700 15px Montserrat,sans-serif;min-height:50px;padding:6px 8px;cursor:pointer;line-height:1.15}
+.tab small{display:block;font-weight:500;font-size:11px;color:var(--soft)}
+.tab[aria-selected=true]{background:var(--panel);color:var(--ink)}
+.tab:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.bdg{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:var(--red)}
+.bdg.ok{background:var(--ok)}
+main{padding:0 max(3vw,10px) 40px}
+.sheet{max-width:900px;margin:0 auto;background:var(--panel);border-radius:0 0 12px 12px;padding:8px clamp(16px,4vw,44px) 30px}
+.note{border-left:4px solid var(--red);background:light-dark(#fdf1f2,#2a1d20);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14px;margin-top:18px}
+.sec{margin-top:26px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sh h2{font-size:17px;font-weight:600}
+.cnt{display:flex;align-items:center;gap:6px;color:var(--blue);font-weight:600;font-size:13px;white-space:nowrap}
+.cnt i{width:9px;height:9px;border-radius:50%;background:var(--red)}
+.cnt.ok i{background:var(--ok)}
+.sub{font-weight:700;font-size:13px;letter-spacing:.02em;margin:20px 0 4px}
+.sub2{font-weight:700;font-size:14px;margin:22px 0 0}
+.qr{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:10px 18px;align-items:start;padding:14px 0;border-radius:8px}
+.qr.miss{background:light-dark(#fff1f2,#33191d);box-shadow:0 0 0 8px light-dark(#fff1f2,#33191d)}
+.q{margin:0;font-size:14px}
+.q .n{margin-right:4px}
+details.en{margin-top:4px;font-size:12.5px;color:var(--soft)}
+details.en summary{cursor:pointer;width:fit-content}
+details.en p{margin:4px 0 0;font-style:italic}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yn input{position:absolute;opacity:0;pointer-events:none}
+.yn label{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:12px;color:var(--redt);font-weight:600;cursor:pointer;background:var(--panel)}
+.yn input:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px}
+.yn input[value=Ya]:checked+label{background:var(--red);border-color:var(--red);color:#fff}
+.yn input[value=Tidak]:checked+label{background:var(--blue);border-color:var(--blue);color:#fff}
+.det{display:none;grid-column:1/-1}
+.det.on{display:block}
+.det label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+.det small{display:block;color:var(--soft);font-size:12.5px;margin-bottom:6px}
+textarea,input[type=number],input[type=text]{width:100%;font:16px Montserrat,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 25%,transparent)}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px) 30px;gap:10px 18px;align-items:center;padding:12px 0}
+.fr label{font-size:14px}.fr .u{color:var(--soft);font-size:13px}
+.fr.miss input{border-color:var(--red)}
+.chk{display:flex;gap:12px;align-items:center;padding:9px 0;cursor:pointer;font-size:14px}
+.chk input{width:20px;height:20px;flex:none;accent-color:var(--blue)}
+.fund.miss{background:light-dark(#fff1f2,#33191d);border-radius:8px;box-shadow:0 0 0 8px light-dark(#fff1f2,#33191d)}
+.sel{display:flex;justify-content:flex-end;margin-top:6px}
+.btn{font:600 14px Montserrat,sans-serif;border-radius:12px;min-height:46px;padding:0 22px;cursor:pointer;border:1px solid var(--red);background:var(--panel);color:var(--redt)}
+.btn.pri{background:var(--red);color:#fff}
+.btn.nx{background:#22b5bf;border-color:#22b5bf;color:#fff}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:28px}
+.decl{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:26px}
+.decl h3{font-size:16px;font-weight:600}
+.decl .chk{align-items:flex-start}
+.err{color:var(--redt);font-weight:600;font-size:14px;margin-top:10px;min-height:1em}
+#out{display:none;max-width:900px;margin:18px auto 0;background:var(--panel);border-radius:12px;padding:20px clamp(16px,4vw,44px)}
+#out h2{font-size:17px;font-weight:600}
+#out pre{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:14px;font:13.5px/1.5 Montserrat,sans-serif;max-height:420px;overflow:auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.toast{font-size:14px;color:var(--ok);font-weight:600;margin-top:8px;min-height:1em}
+.sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.sg label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.sg .ro{min-height:44px;display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:15px}
+.pad{margin-top:14px}
+.pad .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pad .hd b{font-size:13px}
+.pad .clr{font:600 13px Montserrat,sans-serif;color:var(--redt);background:none;border:0;cursor:pointer;min-height:40px;padding:0 6px}
+.pad .box{position:relative;height:190px;border:1.5px dashed var(--line);border-radius:10px;background:#fff;touch-action:none}
+.pad.miss .box{border-color:var(--red)}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;border-radius:10px}
+.pad .ph{position:absolute;left:0;right:0;bottom:34px;text-align:center;color:#9aa0a8;font-size:13px;pointer-events:none}
+.pad .ln{position:absolute;left:24px;right:24px;bottom:28px;border-top:1px solid #c9ccd1;pointer-events:none}
+.sg .miss input{border-color:var(--red)}
+#img{display:block;width:100%;max-width:520px;margin:14px auto 0;border:1px solid var(--line);border-radius:8px;background:#fff}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin-top:6px}
+@media(max-width:640px){.sg{grid-template-columns:1fr}}
+input[readonly]{background:var(--bg);color:var(--ink)}
+footer{color:var(--soft);font-size:12.5px;text-align:center;padding:10px 16px 40px;max-width:760px;margin:0 auto}
+@media(max-width:640px){.qr{grid-template-columns:1fr}.fr{grid-template-columns:minmax(0,1fr) 30px}.fr label{grid-column:1/-1;margin-bottom:-4px}.tab{font-size:14px}.steps li{font-size:10px}}
+@media(prefers-reduced-motion:no-preference){.det.on{animation:in .2s ease}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Borang Soal Selidik Kesihatan</h1>
+  <p>PruBSN AnugerahPlus — Kesihatan / Gaya Hidup / Perlindungan Sedia Ada</p>
+</header>
+<div class="steps"><ol id="steps">
+  <li data-s="life1"><span class="dot">1</span>Life 1<br>(Anak)</li>
+  <li data-s="life2"><span class="dot">2</span>Life 2<br>(Ibu/Bapa)</li>
+  <li data-s="part"><span class="dot">3</span>Participant</li>
+  <li data-s="done"><span class="dot">4</span>Pengakuan &amp; Hantar</li>
+</ol></div>
+<div class="bar"><div class="in">Sila lengkapkan semua soalan untuk setiap individu</div></div>
+
+<nav class="tabs" role="tablist"><div class="in">
+  <button class="tab" role="tab" data-p="life1" aria-selected="true"><span class="bdg" id="b-life1">!</span><span>Life 1<small>Anak</small></span></button>
+  <button class="tab" role="tab" data-p="life2" aria-selected="false"><span class="bdg" id="b-life2">!</span><span>Life 2<small>Ibu/Bapa</small></span></button>
+  <button class="tab" role="tab" data-p="part" aria-selected="false"><span class="bdg" id="b-part">!</span><span>Participant<small>Ibu/Bapa</small></span></button>
+</div></nav>
+
+<main>
+ <form id="f" class="sheet" novalidate>
+  <div class="note" style="border-left-color:#f5a623;background:light-dark(#fff8eb,#2a2416)"><strong>Sebelum mula:</strong> Sila baca setiap soalan dengan teliti dan jawab dengan jujur dan lengkap. Maklumat kesihatan yang tidak dinyatakan boleh menjejaskan perlindungan dan tuntutan anda pada masa hadapan. Jika kurang pasti, tanya consultant anda dahulu sebelum menjawab.</div>
+  <div class="note" id="intro"></div>
+  <div id="p-life1"></div>
+  <div id="p-life2" hidden></div>
+  <div id="p-part" hidden></div>
+  <div class="decl" id="decl" hidden>
+    <h3>Pengakuan</h3>
+    <label class="chk"><input type="checkbox" id="agree"><span>Saya mengesahkan semua jawapan di atas adalah benar dan lengkap. Saya faham maklumat ini akan digunakan untuk mengisi borang permohonan rasmi, dan sebarang fakta penting yang tidak dinyatakan boleh menjejaskan perlindungan atau tuntutan pada masa hadapan.</span></label>
+    <div class="sg">
+      <div id="c-sname"><label for="sname">Nama penandatangan (*)</label><input type="text" id="sname" name="sname" value="" placeholder="Nama penuh seperti dalam MyKad"></div>
+      <div><label>Tarikh</label><div class="ro" id="sdate"></div></div>
+    </div>
+    <div class="pad" id="c-sig">
+      <div class="hd"><b>Tandatangan (*)</b><button type="button" class="clr" id="clr">Padam</button></div>
+      <div class="box"><div class="ln"></div><div class="ph" id="ph">Tandatangan di sini guna jari atau tetikus</div><canvas id="sig"></canvas></div>
+    </div>
+  </div>
+  <div class="nav">
+    <button type="button" class="btn" id="back">‹ Kembali</button>
+    <button type="button" class="btn nx" id="next">Seterusnya ›</button>
+    <button type="submit" class="btn pri" id="go" hidden>Semak &amp; Jana Ringkasan</button>
+  </div>
+  <div class="err" id="err"></div>
+ </form>
+
+ <section id="out">
+  <h2>Ringkasan jawapan</h2>
+  <p style="color:var(--soft);font-size:13.5px;margin:4px 0 10px">Semak sekali lagi, kemudian hantar kepada consultant anda melalui WhatsApp atau salin dan tampal.</p>
+  <pre id="sum"></pre>
+  <h2 style="margin-top:20px">Borang bertandatangan</h2>
+  <p style="color:var(--soft);font-size:13.5px;margin:4px 0 0">Simpan gambar ini dan hantar bersama ringkasan di atas kepada consultant anda.</p>
+  <img id="img" alt="Borang lengkap bertandatangan">
+  <div class="row" style="justify-content:center"><button class="btn pri" type="button" id="dl" hidden>Simpan gambar borang</button></div>
+  <p class="hint" id="hint">Jika butang simpan tiada, tekan lama pada gambar untuk simpan, atau ambil screenshot.</p>
+  <div class="row">
+    <a class="btn pri" id="wa" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Hantar via WhatsApp</a>
+    <button class="btn" type="button" id="copy">Salin ringkasan</button>
+    <button class="btn" type="button" id="edit">Ubah jawapan</button>
+  </div>
+  <div class="toast" id="toast"></div>
+ </section>
+</main>
+<footer>Borang bantuan ini tidak menggantikan borang permohonan rasmi. Jawapan disimpan dalam pelayar anda sahaja sehingga anda menghantarnya sendiri. Butiran produk tertakluk kepada dokumen rasmi PruBSN.</footer>
+
+<script>
+{
+const Q=new URLSearchParams(location.search);
+const nmv=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+const P={
+ life1:{role:"Life 1 (Anak)",who:"anak",nm:()=>nmv('nm-anak'),
+  intro:()=>`<strong>Life 1 — ${esc(nmv('nm-anak')||'Anak')}.</strong> Ibu atau bapa jawab bagi pihak anak. Isi nama peserta dahulu. Jika jawapan <strong>Ya</strong>, sila tulis butiran sejelas mungkin.`},
+ life2:{role:"Life 2 (Ibu/Bapa)",who:"anda",nm:()=>nmv('nm-bapa'),
+  intro:()=>`<strong>Life 2 — ${esc(nmv('nm-bapa')||'Ibu / Bapa')}.</strong> Soalan merujuk kepada ibu/bapa sendiri. Jika jawapan <strong>Ya</strong>, sila tulis butiran sejelas mungkin.`},
+ part:{role:"Participant (Pemegang Sijil)",who:"anda",nm:()=>nmv('nm-bapa'),
+  intro:()=>`<strong>Participant — ${esc(nmv('nm-bapa')||'Ibu / Bapa')}</strong> sebagai pemegang sijil yang membayar caruman.`}
+};
+const WA=(Q.get('wa')||'').replace(/\D/g,'');
+const ORDER=['life1','life2','part'];
+const GEN="Nyatakan: apa keadaan/diagnosis, bila bermula, rawatan/ubat, nama hospital/doktor, dan status sekarang (sudah sembuh/masih dirawat).";
+const L=[
+ ["Pernahkah {w} diisytiharkan bankrap, menangguhkan pembayaran, dibawa ke mahkamah atau disaman, sama ada di dalam atau luar Malaysia?","Have you been adjudged a bankrupt, or having suspended payments, or been taken to court or have a suit filed against you, whether in or outside Malaysia? If yes, please forward relevant documents to PruBSN.","Nyatakan butiran. Dokumen berkaitan perlu dihantar kepada PruBSN."],
+ ["Adakah {w} minum bir, wain atau minuman beralkohol lain, atau pernah dirawat / menerima kaunseling untuk ketagihan alkohol?","Do you consume beer, wine or other alcohol or been treated or received counselling for alcohol addiction? If yes, please provide details.","Nyatakan jenis, kekerapan dan kuantiti, atau butiran rawatan."],
+ ["Pernahkah {w} mengambil dadah atau narkotik, atau pernah dirawat / menerima kaunseling untuk ketagihan dadah?","Have you ever taken drugs or narcotics or been treated or received counselling for drug addiction? If yes, please provide details.","Nyatakan butiran."],
+ ["Adakah {w} bercadang atau sedang terlibat dalam aktiviti berisiko tinggi seperti bekerja di tempat tinggi, luar pesisir (cth. minyak & gas), dalam air atau bawah tanah, mengendalikan bahan letupan, penerbangan, marin saudagar, atau sukan berbahaya termasuk lumba motor, menyelam dan/atau terjun payung?","Do you intend to or currently engage in any hazardous activities such as working at heights, offshore (e.g. oil and gas), underwater or underground, use of explosives, aviation, merchant marine or taking part in dangerous sports not limited to motor racing, diving and / or parachuting?","Nyatakan aktiviti, kekerapan dan di mana."]
+];
+const E=[
+ ["Selain permohonan ini, adakah {w} dilindungi oleh, atau sedang memohon, sebarang perlindungan insurans atau takaful dengan syarikat lain?","Other than this application, are you covered by, or are you applying for any insurance or takaful coverage with other companies?","Nyatakan nama syarikat, jenis pelan (cth. kad perubatan, hayat, penyakit kritikal), jumlah perlindungan dan tahun mula."],
+ ["Pernahkah sebarang cadangan, pengembalian semula (reinstatement) atau permohonan insurans/takaful {w} ditolak, ditangguhkan, atau diterima dengan kadar atau terma khas?","Have any of your proposals, reinstatements or applications been declined, deferred, accepted at special rate or terms?","Nyatakan syarikat, tahun dan sebabnya (jika tahu)."],
+ ["Adakah {w} bercadang untuk menyerahkan (surrender) atau menamatkan mana-mana sijil takaful keluarga atau polisi insurans hayat sedia ada disebabkan permohonan baharu ini?","Do you intend to surrender or terminate any of your existing family takaful certificate or life insurance policy with the application of this new proposal?","Nyatakan sijil/polisi yang mana dan sebabnya."]
+];
+const H=[
+ ["Adakah {w} mempunyai doktor tetap?","Do you have a usual doctor? If yes, please provide name and address of the doctor.","Nyatakan nama doktor dan alamat klinik/hospital."],
+ ["Adakah ahli keluarga terdekat {w} (masih hidup atau telah meninggal dunia) pernah menghidap diabetes, penyakit jantung, darah tinggi, strok, penyakit buah pinggang (termasuk buah pinggang polisistik), gangguan mental, hepatitis B, hepatitis C, kanser, Alzheimer / Parkinson atau penyakit keturunan lain? (Keluarga terdekat = bapa, ibu, adik-beradik.)","Has anyone in your immediate family (living or deceased) ever suffered from diabetes, heart disease, high blood pressure, stroke, kidney disease (including polycystic kidney disease), mental disorder, hepatitis B, hepatitis C, cancer, Alzheimer's / Parkinson's disease or any other hereditary disease? If yes, please provide details. (Note: An individual's immediate family shall include father, mother, brothers and sisters)","Nyatakan siapa (cth. bapa, ibu, abang), penyakit apa, umur ketika didiagnos, dan jika telah meninggal, umur serta punca."],
+ ["Adakah {w} sedang mempertimbangkan atau menerima rawatan perubatan, konsultasi psikiatri, terapi atau di bawah jagaan perubatan dalam apa jua bentuk; atau pernah mengalami penyakit, gangguan, kecederaan atau kecacatan yang berlarutan atau memerlukan rawatan atau cuti lebih 7 hari; atau pernah dinasihatkan, dirujuk atau dimasukkan ke hospital, fasiliti perubatan atau pakar?","Are you currently considering or receiving medical treatment, psychiatrist consultation, therapy or under medical care of any kind; or ever had any illness, disorder, injury or disability lasting or requiring treatment or absence from work for more than 7 days; or been advised or referred to or admitted to a hospital or medical facility or specialist?",GEN],
+ ["Pernahkah {w} menjalani, atau dinasihatkan / bercadang menjalani, sebarang pemeriksaan atau ujian saringan termasuk angiogram, ekokardiogram, ECG, X-ray, ultrabunyi, CT / MRI / PET scan, ujian darah atau air kencing, biopsi?","Have you ever had or been advised or intend to undergo any investigations / screening test including but not limited to angiogram, echocardiogram, electrocardiogram, X-ray, ultrasound, CT / MRI / PET scan, blood or urine test, biopsy?","Nyatakan ujian apa, bila, sebab dibuat, dan keputusannya (normal/tidak normal)."],
+ ["Adakah {w} sedang mengalami sebarang simptom atau aduan kesihatan yang belum dirujuk kepada doktor?","Are you currently experiencing any symptoms or complaints for which you have not consulted a doctor?","Nyatakan simptom dan sejak bila."],
+ ["Pernahkah {w} atau pasangan diuji, diberitahu menghidap, menerima atau dijangka menerima nasihat perubatan, kaunseling atau rawatan berkaitan HIV, AIDS, kompleks berkaitan AIDS atau keadaan berkaitan AIDS lain; atau dalam tempoh 3 bulan lepas, mengalami mana-mana simptom berikut lebih seminggu berterusan: demam atau keletihan berulang tanpa sebab, berat badan turun tanpa sebab, kelenjar limfa membengkak, cirit-birit kronik atau berulang, atau lesi kulit luar biasa?","Have you or your spouse / partner ever been tested for, told to have, received or expect to receive medical advice, counselling or treatment in connection with HIV, AIDS, AIDS related complex or any other AIDS related condition, or at any time in the past 3 months, had any of the following symptoms for more than one week continuously: unexplained recurrent or persistent fever or fatigue, unexplained weight loss, enlarged lymph nodes, chronic or recurrent diarrhoea, unusual skin lesions?",GEN],
+ ["Masalah penglihatan, pendengaran atau pertuturan, atau penyakit/gangguan mata, telinga, hidung, mulut, tekak atau esofagus; serak atau batuk berpanjangan, sesak nafas atau batuk berdarah; asma, bronkitis, batuk kering (TB), radang paru-paru (pneumonia), sleep apnea atau gangguan paru-paru / pernafasan lain?","Impaired sight, hearing or speech or any disease or disorder of the eyes, ears, nose, mouth or throat, oesophagus; persistent hoarseness or cough, shortness of breath or coughing of blood; asthma, bronchitis, tuberculosis, pneumonia, sleep apnoea or other lung or respiratory disorder?",GEN],
+ ["Sawan, epilepsi, kebas, kesemutan pada anggota dan/atau muka, menggigil tanpa kawalan, anggota lemah, pening atau sakit kepala / migrain berulang, pengsan, multiple sclerosis, lumpuh, Parkinson / Alzheimer, demensia atau sebarang keabnormalan otak?","Fits, epilepsy, numbness, tinglings of limb and / or face, involuntary shaking, weakness of limb, recurrent dizziness or headaches / migraines, fainting, multiple sclerosis, paralysis, Parkinson's/Alzheimer's disease, dementia or any abnormalities of the brain?",GEN],
+ ["Sakit, rasa tidak selesa atau ketat di dada; berdebar-debar; serangan jantung, darah tinggi, strok, demam reumatik; gangguan injap jantung, murmur jantung; kolesterol tinggi; atau sebarang penyakit jantung atau salur darah; anemia, talasemia, hemofilia atau sebarang gangguan darah?","Chest pain, discomfort or tightness; palpitations, heart attack, high blood pressure, stroke, rheumatic fever; heart valve disorder, heart murmur; raised cholesterol; or any disease or disorder of the heart or blood vessels; anaemia, thalassaemia, haemophilia or any disorder of the blood?",GEN],
+ ["Jaundis (penyakit kuning), pembawa hepatitis B atau C; gastrik, ulser perut atau duodenum, penyakit radang usus atau sebarang gangguan perut, usus, hati, pundi hempedu, pankreas atau sistem penghadaman?","Jaundice, being a hepatitis B or C carrier; gastritis, stomach or duodenal ulcer, inflammatory bowel disease or any disorder of the stomach, intestines, liver, gallbladder, pancreas or digestive system?",GEN],
+ ["Gula, darah atau protein dalam air kencing, batu atau jangkitan saluran kencing, refluks kencing, tidak dapat menahan kencing; atau sebarang penyakit sistem kencing termasuk buah pinggang, pundi kencing; prostat atau organ pembiakan; atau penyakit kelamin (cth. sifilis, gonorea) termasuk luka atau lelehan pada kemaluan?","Sugar, blood or protein in urine, urinary stone or infection, urinary reflux, urinary incontinence; or any disease or disorder of the urinary system including kidney, bladder; prostate or reproductive organ; or sexually transmitted disease (e.g. syphilis, gonorrhoea) including genital sores or discharges?",GEN],
+ ["Diabetes (kencing manis), gula darah tidak normal, goiter, tiroid atau gangguan endokrin lain?","Diabetes, abnormal blood sugar, goitre, thyroid or other endocrine disorder?",GEN],
+ ["Kanser (termasuk leukemia, limfoma, melanoma), tumor, ketumbuhan, sista, kelenjar membengkak atau jangkitan kulit; Lupus (SLE), penyakit Kawasaki atau sebarang gangguan sistem imun?","Cancer (including leukaemia, lymphoma, melanoma), tumour, growth, cyst, enlarged glands or skin infections; Systemic Lupus Erythematosus (SLE), Kawasaki disease or any other disorder of the immune system?",GEN],
+ ["Reumatisme, artritis, osteoporosis, patah tulang, gout atau gangguan otot, kulit atau tisu lembut, tulang, leher, tulang belakang, belakang atau sendi; sciatica, kecacatan bentuk, tempang atau amputasi?","Rheumatism, arthritis, osteoporosis, fracture, gout or disorder of the muscles, skin or other soft tissues, bones, neck, spine, back or joints; sciatica, deformity, lameness or amputation?",GEN],
+ ["Sebarang penyakit berjangkit?","Any infectious disease?",GEN],
+ ["Gangguan mental atau saraf; termasuk keresahan (anxiety), kemurungan, kemurungan major, serangan panik, keletihan kronik, cubaan membunuh diri, gangguan mood atau emosi, bipolar atau obsesi berulang, termasuk OCD, skizofrenia atau gangguan skizoafektif?","Mental or nervous disorder; including and not limited to anxiety, depression, major depression, panic attacks, chronic fatigue, attempts of suicide, mood or emotional disturbances, bipolar disorder or recurring obsessions, including obsessive compulsive disorder, schizophrenia or schizoaffective disorder?",GEN]
+];
+const C=[
+ ["Adakah anak dilahirkan pramatang atau kurang daripada 37 minggu?","Was the child born premature or less than 37 weeks of age? If yes, provide weight at birth and weeks premature.","Nyatakan berat semasa lahir (kg) dan dilahirkan pada minggu ke berapa."],
+ ["Adakah anak pernah atau sedang menghidap spina bifida, sindrom Down, lelangit sumbing, atresia dubur, lubang jantung (kecacatan septum atrium/ventrikel), penyakit jantung kongenital, katarak kongenital, pekak kongenital, hernia diafragma kongenital, hidrosefalus bayi, Tetralogi Fallot, transposisi salur darah besar, truncus arteriosus, atau sebarang gangguan kongenital, kecacatan lahir, keabnormalan, komplikasi sisa atau kecacatan fizikal termasuk kekurangan G6PD, TSH tidak normal, epilepsi, sawan, jaundis berpanjangan atau sindrom gangguan pernafasan?","Has the child suffered from or currently suffering from spina bifida, Down's syndrome, cleft palate, anal atresia, atrial or ventricular septal defect, congenital heart disease, congenital cataract, congenital deafness, congenital diaphragmatic hernia, infantile hydrocephalus, Fallot's tetralogy, transposition of great vessels, truncus arteriosus, or any congenital disorder, birth defects, abnormalities, residual complications, impairment or physical defects including but not limited to G6PD deficiency, abnormal TSH, epilepsy, fits, prolonged jaundice or respiratory distress syndrome?",GEN],
+ ["Adakah anak sedang atau pernah mengalami sebarang simptom, aduan, pemeriksaan, rawatan atau menerima nasihat untuk sindrom Tourette, autisme, gangguan spektrum autisme (ASD), ADHD atau sebarang kecacatan mental?","Does the child currently have, or ever had in the past, any symptoms, or complaints, or investigation, or treatment, or receiving advice for Tourette syndrome, autism, autism spectrum disorder, attention deficit hyperactivity disorder or any mental defect?",GEN]
+];
+const FUNDS=["Gaji / Pendapatan perniagaan","Simpanan peribadi","Elaun daripada ibu bapa / pasangan / ahli keluarga","Hasil matang / pelaburan","Lain-lain"];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f=(t,w)=>t.replace(/\{w\}/g,w);
+const sets=p=>{
+ const w=P[p].who,m=a=>a.map(q=>[f(q[0],w),q[1],q[2]]);
+ if(p==='part')return [{k:"L",t:"Soal Selidik Gaya Hidup",sub:"GAYA HIDUP DAN MAKLUMAT LAIN",qs:m([L[0]])}];
+ const s=[{k:"L",t:"Soal Selidik Gaya Hidup",sub:"GAYA HIDUP DAN MAKLUMAT LAIN",qs:m(L)},
+  {k:"E",t:"Maklumat Perlindungan Sedia Ada",sub:"PERLINDUNGAN TAKAFUL KELUARGA / INSURANS HAYAT SEDIA ADA ATAU SERENTAK",qs:m(E)},
+  {k:"H",t:"Soal Selidik Kesihatan",sub:"MAKLUMAT KESIHATAN",qs:m(H)}];
+ if(p==='life1')s[2].qs=s[2].qs.concat(C.map(q=>[...q,'child']));
+ return s;
+};
+const qHTML=(p,id,num,q)=>`<div class="qr" id="c-${p}-${id}">
+ <div><p class="q"><span class="n">${num}.</span>${esc(q[0])}</p>
+ <details class="en"><summary>Teks asal (English)</summary><p>${esc(q[1])}</p></details></div>
+ <div class="yn" role="radiogroup">
+  <input type="radio" id="${p}-${id}-y" name="${p}-${id}" value="Ya"><label for="${p}-${id}-y">Ya</label>
+  <input type="radio" id="${p}-${id}-n" name="${p}-${id}" value="Tidak"><label for="${p}-${id}-n">Tidak</label>
+ </div>
+ <div class="det" id="d-${p}-${id}"><label for="x-${p}-${id}">Butiran</label><small>${esc(q[2])}</small><textarea id="x-${p}-${id}" name="x-${p}-${id}"></textarea></div>
+</div>`;
+const build=p=>{
+ let h='';
+ if(p==='life1') h+=`<section class="sec"><div class="sh"><h2>Maklumat Peserta</h2></div>
+ <div class="sg"><div id="c-nm-anak"><label for="nm-anak">Nama penuh anak — Life 1 (*)</label><input type="text" id="nm-anak" name="nm-anak" autocomplete="off" placeholder="Seperti dalam MyKid / sijil lahir"></div>
+ <div id="c-nm-bapa"><label for="nm-bapa">Nama penuh ibu / bapa — Life 2 &amp; Participant (*)</label><input type="text" id="nm-bapa" name="nm-bapa" autocomplete="name" placeholder="Seperti dalam MyKad"></div></div></section>`;
+ h+=`<section class="sec"><div class="sh"><h2>Butiran Kesihatan</h2></div>`;
+ if(p==='part') h+=`<p style="font-size:13.5px;color:var(--soft);margin:12px 0 0">Tinggi, berat dan status merokok sama seperti Life 2 (Ibu/Bapa) — tidak perlu isi semula.</p>`;
+ else h+=`
+ <div class="fr" id="c-${p}-ht"><label for="${p}-ht">Tinggi (*)</label><input type="number" inputmode="decimal" id="${p}-ht" name="${p}-ht" placeholder="Masukkan tinggi"><span class="u">CM</span></div>
+ <div class="fr" id="c-${p}-wt"><label for="${p}-wt">Berat (*)</label><input type="number" inputmode="decimal" id="${p}-wt" name="${p}-wt" placeholder="Masukkan berat"><span class="u">KG</span></div>
+ <div class="qr" id="c-${p}-smk"><p class="q">Status merokok (rokok / rokok elektronik / vape / cerut) dalam 12 bulan lepas</p>
+ <div class="yn" role="radiogroup"><input type="radio" id="${p}-smk-y" name="${p}-smk" value="Ya"><label for="${p}-smk-y">Ya</label><input type="radio" id="${p}-smk-n" name="${p}-smk" value="Tidak"><label for="${p}-smk-n">Tidak</label></div></div>`;
+ if(p==='part') h+=`<div class="fund" id="c-part-fund"><p class="q" style="margin-top:18px">Sila tandakan (✓) pilihan yang berkenaan.<br><strong>1. Sumber dana Participant untuk membayar caruman:</strong></p>
+ <details class="en"><summary>Teks asal (English)</summary><p>Please indicate participant's source of funds to finance the contribution.</p></details>
+ ${FUNDS.map((x,i)=>`<label class="chk"><input type="checkbox" name="fund" value="${esc(x)}" id="fund-${i}"><span>${esc(x)}</span></label>`).join('')}
+ <div class="det" id="d-fund" style="margin-top:6px"><label for="fund-oth">Sila nyatakan</label><input type="text" id="fund-oth" name="fund-oth"></div></div>`;
+ h+=`</section>`;
+ for(const s of sets(p)){
+  h+=`<section class="sec"><div class="sh"><h2>${esc(s.t)}</h2><span class="cnt" id="cnt-${p}-${s.k}"><i></i><span></span></span></div><p class="sub">${esc(s.sub)}</p>`;
+  s.qs.forEach((q,i)=>{
+   if(s.k==='H'&&i===6)h+=`<p class="sub2">Adakah ${P[p].who} sedang atau pernah mengalami sebarang simptom, aduan, pemeriksaan, rawatan atau menerima nasihat untuk:</p>`;
+   if(q[3]==='child'&&i===16)h+=`<p class="sub">KHAS UNTUK ANAK</p>`;
+   h+=qHTML(p,s.k+(i+1),i+1,q);
+  });
+  h+=`<div class="sel" style="flex-direction:column;align-items:flex-end;gap:6px"><small style="color:var(--soft);font-size:12.5px;text-align:right;max-width:360px">Tekan hanya selepas anda baca setiap soalan di atas dan pasti jawapannya "Tidak".</small><button type="button" class="btn" data-allno="${p}-${s.k}">Pilih Semua 'Tidak'</button></div></section>`;
+ }
+ return h;
+};
+const form=document.getElementById('f');
+ORDER.forEach(p=>document.getElementById('p-'+p).innerHTML=build(p));
+const radioNames=p=>{const n=p==='part'?[]:[p+'-smk'];for(const s of sets(p))s.qs.forEach((q,i)=>n.push(p+'-'+s.k+(i+1)));return n};
+const val=n=>{const r=form.querySelector(`input[name="${n}"]:checked`);return r?r.value:''};
+const missing=p=>{
+ const m=radioNames(p).filter(n=>!val(n)).map(n=>'c-'+n);
+ if(p!=='part')['ht','wt'].forEach(k=>{if(!document.getElementById(p+'-'+k).value)m.push(`c-${p}-${k}`)});
+ if(p==='life1')['nm-anak','nm-bapa'].forEach(k=>{if(!nmv(k))m.push('c-'+k)});
+ if(p==='part'&&!form.querySelectorAll('input[name=fund]:checked').length)m.push('c-part-fund');
+ return m;
+};
+let cur='life1';
+const sync=()=>{
+ form.querySelectorAll('.det[id^="d-"]').forEach(d=>{
+  if(d.id==='d-fund'){d.classList.toggle('on',document.getElementById('fund-4').checked);return}
+  d.classList.toggle('on',val(d.id.slice(2))==='Ya')});
+ document.getElementById('intro').innerHTML=P[cur].intro();
+ const st={};
+ for(const p of ORDER){
+  const ok=!missing(p).length;st[p]=ok;
+  const b=document.getElementById('b-'+p);b.classList.toggle('ok',ok);b.textContent=ok?'✓':'!';
+  for(const s of sets(p)){const a=s.qs.filter((q,i)=>val(p+'-'+s.k+(i+1))).length,c=document.getElementById(`cnt-${p}-${s.k}`);c.classList.toggle('ok',a===s.qs.length);c.lastChild.textContent=`${a}/${s.qs.length} dijawab`}
+ }
+ document.querySelectorAll('#steps li').forEach(li=>{const s=li.dataset.s;const isCur=s===cur||(s==='done'&&cur==='part'&&st.part);li.className=st[s]&&!isCur?'done':isCur?'cur':'';li.querySelector('.dot').textContent=st[s]&&!isCur?'✓':ORDER.indexOf(s)+1||4});
+};
+const KEY='borang-kesihatan-v3';
+const save=()=>{try{const o={};new FormData(form).forEach((v,k)=>{o[k]=o[k]?[].concat(o[k],v):v});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+const load=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in o){const vs=[].concat(o[k]);form.querySelectorAll(`[name="${k}"]`).forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=vs.includes(el.value);else el.value=vs[0]})}}catch(e){}};
+const show=p=>{
+ cur=p;ORDER.forEach(x=>document.getElementById('p-'+x).hidden=x!==p);
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));
+ const last=p==='part';
+ document.getElementById('decl').hidden=!last;document.getElementById('go').hidden=!last;document.getElementById('next').hidden=last;
+ document.getElementById('back').style.visibility=p==='life1'?'hidden':'visible';
+ document.getElementById('err').textContent='';sync();
+};
+const top=()=>document.querySelector('.tabs').scrollIntoView({behavior:'smooth'});
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{show(t.dataset.p);top()}));
+document.getElementById('next').addEventListener('click',()=>{show(ORDER[ORDER.indexOf(cur)+1]);top()});
+document.getElementById('back').addEventListener('click',()=>{show(ORDER[ORDER.indexOf(cur)-1]);top()});
+form.addEventListener('click',e=>{
+ const a=e.target.closest('[data-allno]');if(!a)return;
+ const [p,k]=a.dataset.allno.split('-');const s=sets(p).find(x=>x.k===k);
+ s.qs.forEach((q,i)=>{const n=`${p}-${k}${i+1}`;if(!val(n))document.getElementById(n+'-n').checked=true;document.getElementById('c-'+n).classList.remove('miss')});sync();save();
+});
+let lastB='';
+form.addEventListener('input',e=>{if(e.target.id==='nm-bapa'){const s=document.getElementById('sname');if(!s.value.trim()||s.value===lastB)s.value=e.target.value;lastB=e.target.value}e.target.closest('.miss')?.classList.remove('miss');sync();save()});
+form.addEventListener('change',e=>{e.target.closest('.miss')?.classList.remove('miss');sync();save()});
+const block=p=>{
+ const lines=[`*${P[p].role}*`,P[p].nm()];
+ if(p!=='part')lines.push(`Tinggi: ${document.getElementById(p+'-ht').value} cm | Berat: ${document.getElementById(p+'-wt').value} kg`,`Merokok (12 bulan): ${val(p+'-smk')}`);
+ else lines.push('Sumber dana: '+[...form.querySelectorAll('input[name=fund]:checked')].map(x=>x.value==='Lain-lain'?'Lain-lain: '+document.getElementById('fund-oth').value.trim():x.value).join(', '));
+ for(const s of sets(p)){
+  const yes=[];s.qs.forEach((q,i)=>{const n=`${p}-${s.k}${i+1}`;if(val(n)==='Ya')yes.push(`  • S${i+1}: YA — ${document.getElementById('x-'+n).value.trim()||'(tiada butiran)'}`)});
+  lines.push(`\n${s.t} (${s.qs.length} soalan):`+(yes.length?'\n'+yes.join('\n')+'\n  • Selebihnya: Tidak':' Semua Tidak'));
+ }
+ return lines.join('\n');
+};
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const err=document.getElementById('err');err.textContent='';
+ form.querySelectorAll('.miss').forEach(x=>x.classList.remove('miss'));
+ let first=null,tot=0;
+ for(const p of ORDER){const m=missing(p);tot+=m.length;m.forEach(id=>document.getElementById(id).classList.add('miss'));if(m.length&&!first)first=[p,m[0]]}
+ if(tot){err.textContent=`Ada ${tot} soalan belum dijawab (ditanda merah).`;show(first[0]);document.getElementById('err').textContent=`Ada ${tot} soalan belum dijawab (ditanda merah).`;document.getElementById(first[1]).scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(!document.getElementById('agree').checked){err.textContent='Sila tandakan pengakuan sebelum meneruskan.';return}
+ if(!document.getElementById('sname').value.trim()){document.getElementById('c-sname').classList.add('miss');err.textContent='Sila isi nama penandatangan.';return}
+ if(!strokes.length){const c=document.getElementById('c-sig');c.classList.add('miss');c.scrollIntoView({behavior:'smooth',block:'center'});err.textContent='Sila tandatangan sebelum meneruskan.';return}
+ const txt=`Borang Soal Selidik Kesihatan — PruBSN AnugerahPlus\n\n${block('life1')}\n\n────────\n\n${block('life2')}\n\n────────\n\n${block('part')}\n\nPengakuan: Saya mengesahkan semua jawapan adalah benar dan lengkap.\nDitandatangani oleh: ${document.getElementById('sname').value.trim()} (Participant)\nTarikh: ${dstr}`;
+ document.getElementById('sum').textContent=txt;
+ document.getElementById('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+ window.__makeImg(txt.split('\n').slice(2).join('\n'));
+ const o=document.getElementById('out');o.style.display='block';o.scrollIntoView({behavior:'smooth'});
+ document.querySelectorAll('#steps li').forEach(li=>{li.className='done';li.querySelector('.dot').textContent='✓'});
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+ const t=document.getElementById('toast');
+ try{await navigator.clipboard.writeText(document.getElementById('sum').textContent);t.textContent='Disalin. Tampal dalam WhatsApp kepada consultant anda.'}
+ catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('sum'));const s=getSelection();s.removeAllRanges();s.addRange(r);t.textContent='Teks telah dipilih — tekan Salin / Copy.'}
+});
+document.getElementById('edit').addEventListener('click',()=>{document.getElementById('out').style.display='none';show('life1');top()});
+
+const today=new Date(),dstr=today.toLocaleDateString('ms-MY',{day:'2-digit',month:'long',year:'numeric'});
+document.getElementById('sdate').textContent=dstr;
+const cv=document.getElementById('sig'),ctx=cv.getContext('2d');let strokes=[],drawing=null;
+const fit=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);paint()};
+const paint=()=>{const r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);ctx.strokeStyle='#14213d';ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';
+ for(const st of strokes){ctx.beginPath();st.forEach((pt,i)=>{const x=pt[0]*r.width,y=pt[1]*r.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});if(st.length===1){ctx.lineTo(st[0][0]*r.width+.1,st[0][1]*r.height)}ctx.stroke()}
+ document.getElementById('ph').style.display=strokes.length?'none':'block'};
+const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);drawing=[pos(e)];strokes.push(drawing);paint();document.getElementById('c-sig').classList.remove('miss')});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();drawing.push(pos(e));paint()});
+const end=()=>{drawing=null;saveSig()};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+document.getElementById('clr').addEventListener('click',()=>{strokes=[];paint();saveSig()});
+const saveSig=()=>{try{localStorage.setItem(KEY+'-sig',JSON.stringify(strokes))}catch(e){}};
+try{strokes=JSON.parse(localStorage.getItem(KEY+'-sig')||'[]')}catch(e){strokes=[]}
+const ro=new ResizeObserver(fit);ro.observe(cv);
+
+const wrap=(c,t,w)=>{const out=[];for(const para of t.split('\n')){if(!para){out.push('');continue}let line='';const ind=para.match(/^\s*/)[0];for(const word of para.trim().split(' ')){const tst=line?line+' '+word:ind+word;if(c.measureText(tst).width>w&&line){out.push(line);line=ind+'    '+word}else line=tst}out.push(line)}return out};
+const makeImg=txt=>{
+ const W=1240,M=70,c=document.createElement('canvas'),g=c.getContext('2d');
+ const font='24px Montserrat, Arial, sans-serif';g.font=font;
+ const lines=wrap(g,txt,W-2*M),LH=36,top=190,sigH=230;
+ const H=top+lines.length*LH+60+sigH+150;c.width=W;c.height=H;
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ g.fillStyle='#ed1b2e';g.fillRect(0,0,W,130);
+ g.fillStyle='#fff';g.font='600 40px Montserrat, Arial, sans-serif';g.fillText('Borang Soal Selidik Kesihatan',M,72);
+ g.font='24px Montserrat, Arial, sans-serif';g.fillText('PruBSN AnugerahPlus — salinan jawapan client',M,110);
+ g.fillStyle='#2c3440';g.font=font;let y=top;
+ for(const l of lines){g.font=/^\*.*\*$/.test(l.trim())?'700 25px Montserrat, Arial, sans-serif':font;g.fillText(l.replace(/\*/g,''),M,y);y+=LH}
+ y+=30;g.strokeStyle='#c9ccd1';g.beginPath();g.moveTo(M,y);g.lineTo(W-M,y);g.stroke();y+=40;
+ g.font='600 24px Montserrat, Arial, sans-serif';g.fillText('Tandatangan:',M,y);
+ const rr=cv.getBoundingClientRect(),asp=rr.width?rr.height/rr.width:.4,sw=Math.min(560,200/asp),sh=sw*asp,sx=M,sy=y+10;g.strokeStyle='#14213d';g.lineWidth=3.2;g.lineCap='round';g.lineJoin='round';
+ for(const st of strokes){g.beginPath();st.forEach((pt,i)=>{const x=sx+pt[0]*sw,yy=sy+pt[1]*sh;i?g.lineTo(x,yy):g.moveTo(x,yy)});g.stroke()}
+ g.strokeStyle='#9aa0a8';g.lineWidth=1.5;g.beginPath();g.moveTo(sx,sy+sh-10);g.lineTo(sx+sw,sy+sh-10);g.stroke();
+ y=sy+sh+30;g.fillStyle='#2c3440';g.font='24px Montserrat, Arial, sans-serif';
+ g.fillText('Nama: '+document.getElementById('sname').value.trim(),M,y);g.fillText('Sebagai: Participant (Pemegang Sijil)',M,y+36);g.fillText('Tarikh: '+dstr,M,y+72);
+ return c;
+};
+let pngBlob=null,dl=null;
+(async()=>{try{dl=await claude.use('downloads')}catch(e){dl=null}document.getElementById('dl').hidden=false;document.getElementById('hint').textContent='Atau tekan lama pada gambar untuk simpan, atau ambil screenshot.'})();
+document.getElementById('dl').addEventListener('click',async()=>{
+ const t=document.getElementById('toast');if(!pngBlob)return;
+ if(!dl){const a=document.createElement('a');a.href=URL.createObjectURL(pngBlob);a.download='Borang-Kesihatan-Bertandatangan.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);t.textContent='Gambar dimuat turun. Lampirkan dalam WhatsApp kepada consultant anda.';return}
+ try{await dl.save({filename:'Borang-Kesihatan-Bertandatangan.png',data:pngBlob});t.textContent='Gambar disimpan. Lampirkan dalam WhatsApp kepada consultant anda.'}
+ catch(e){t.textContent=e&&e.code==='declined'?'Simpanan dibatalkan.':'Tidak dapat simpan di sini — tekan lama pada gambar atau ambil screenshot.'}
+});
+window.__makeImg=(txt)=>{const c=makeImg(txt);document.getElementById('img').src=c.toDataURL('image/png');c.toBlob(b=>pngBlob=b,'image/png')};
+load();
+[['nm-anak','anak'],['nm-bapa','bapa']].forEach(([id,k])=>{const e=document.getElementById(id);if(!e.value&&Q.get(k))e.value=Q.get(k).trim()});
+lastB=nmv('nm-bapa');{const s=document.getElementById('sname');if(!s.value.trim())s.value=lastB}
+save();show('life1');
+}
+</script>
+</body>
+</html>
