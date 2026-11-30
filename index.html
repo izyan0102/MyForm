@@ -27,7 +27,8 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .steps li.cur .dot{border-color:var(--blue);color:var(--blue)}
 .steps li.done,.steps li.cur{color:var(--blue)}
 .bar{background:light-dark(#e3e5e2,#1a1a1d);border-bottom:1px solid var(--line);padding:12px max(4vw,14px);font-weight:600;font-size:14px}
-.bar .in{max-width:900px;margin:0 auto}
+.bar .in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}
+.rst{font:600 13px Montserrat,sans-serif;color:var(--redt);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 14px;cursor:pointer}
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px max(3vw,10px) 0}
 .tabs .in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
 .tab{display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:10px 10px 0 0;background:var(--tabbg);color:var(--redt);font:700 15px Montserrat,sans-serif;min-height:50px;padding:6px 8px;cursor:pointer;line-height:1.15}
@@ -120,7 +121,7 @@ footer{color:var(--soft);font-size:12.5px;text-align:center;padding:10px 16px 40
   <li data-s="part"><span class="dot">3</span>Participant</li>
   <li data-s="done"><span class="dot">4</span>Pengakuan &amp; Hantar</li>
 </ol></div>
-<div class="bar"><div class="in">Sila lengkapkan semua soalan untuk setiap individu</div></div>
+<div class="bar"><div class="in"><span>Sila lengkapkan semua soalan untuk setiap individu</span><button type="button" class="rst" data-reset>Kosongkan borang</button></div></div>
 
 <nav class="tabs" role="tablist"><div class="in">
   <button class="tab" role="tab" data-p="life1" aria-selected="true"><span class="bdg" id="b-life1">!</span><span>Life 1<small>Anak</small></span></button>
@@ -168,6 +169,7 @@ footer{color:var(--soft);font-size:12.5px;text-align:center;padding:10px 16px 40
     <a class="btn pri" id="wa" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Hantar via WhatsApp</a>
     <button class="btn" type="button" id="copy">Salin ringkasan</button>
     <button class="btn" type="button" id="edit">Ubah jawapan</button>
+    <button class="btn" type="button" data-reset>Kosongkan &amp; isi baru</button>
   </div>
   <div class="toast" id="toast"></div>
  </section>
@@ -401,10 +403,20 @@ document.getElementById('dl').addEventListener('click',async()=>{
  catch(e){t.textContent=e&&e.code==='declined'?'Simpanan dibatalkan.':'Tidak dapat simpan di sini — tekan lama pada gambar atau ambil screenshot.'}
 });
 window.__makeImg=(txt)=>{const c=makeImg(txt);document.getElementById('img').src=c.toDataURL('image/png');c.toBlob(b=>pngBlob=b,'image/png')};
-load();
-[['nm-anak','anak'],['nm-bapa','bapa']].forEach(([id,k])=>{const e=document.getElementById(id);if(!e.value&&Q.get(k))e.value=Q.get(k).trim()});
-lastB=nmv('nm-bapa');{const s=document.getElementById('sname');if(!s.value.trim())s.value=lastB}
-save();show('life1');
+const prefill=()=>{
+ [['nm-anak','anak'],['nm-bapa','bapa']].forEach(([id,k])=>{const e=document.getElementById(id);if(!e.value&&Q.get(k))e.value=Q.get(k).trim()});
+ lastB=nmv('nm-bapa');const s=document.getElementById('sname');if(!s.value.trim())s.value=lastB;
+};
+document.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',()=>{
+ if(!confirm('Kosongkan semua jawapan dan tandatangan? Jawapan yang dipadam tidak boleh dikembalikan.'))return;
+ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-sig')}catch(e){}
+ form.reset();strokes=[];paint();
+ form.querySelectorAll('.miss').forEach(x=>x.classList.remove('miss'));
+ document.getElementById('out').style.display='none';document.getElementById('toast').textContent='';
+ document.getElementById('img').removeAttribute('src');pngBlob=null;
+ prefill();save();show('life1');top();
+}));
+load();prefill();save();show('life1');
 }
 </script>
 </body>
